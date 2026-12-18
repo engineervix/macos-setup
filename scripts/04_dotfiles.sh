@@ -82,6 +82,13 @@ warn "If fonts don't render correctly in Kitty, change kitty.conf:"
 warn "  font_family JetBrainsMonoNL NFM"
 
 # -----------------------------------------------------------------------------
+# Worktrunk (installed by the Brewfile). The config holds the worktree path and
+# the hooks behind kitty's F7>w worktree picker; approvals.toml in there is
+# machine-local and gitignored in the dotfiles repo.
+# -----------------------------------------------------------------------------
+link "$DOTFILES_DIR/.config/worktrunk" "$HOME/.config/worktrunk"
+
+# -----------------------------------------------------------------------------
 # Taskwarrior → Timewarrior hook
 # -----------------------------------------------------------------------------
 log "Symlinking Taskwarrior hooks..."
