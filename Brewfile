@@ -88,6 +88,7 @@ brew "jq"                           # JSON processor
 brew "tmux"                         # for SSH sessions / remote work
 brew "vim"                          # fallback editor
 brew "presenterm"                   # terminal slideshow tool
+brew "worktrunk"                    # git worktree manager (wt); kitty F7>w picker + config come from dotfiles
 brew "d2"                           # diagram scripting language
 brew "ctop"                         # Top-like interface for container metrics
 brew "lazydocker"                   # TUI for interactive container management (logs, exec, compose) — pairs with ctop

@@ -71,7 +71,7 @@ The script runs four modular phases in sequence:
 | 1     | `01_preflight.sh` | Checks Xcode CLI tools; applies macOS system defaults                                   |
 | 2     | `02_homebrew.sh`  | Installs Homebrew; runs `Brewfile`                                                      |
 | 3     | `03_tooling.sh`   | Sets up Vite+ (Node/npm globals), Rustup, Claude Code, Go tools, pipx packages, Neovim config, fzf, git-delta |
-| 4     | `04_dotfiles.sh`  | Clones dotfiles repo; symlinks `zshrc`, `aerospace.toml`, Starship, Kitty, SketchyBar config, and the Taskwarrior→Timewarrior hook; starts SketchyBar service |
+| 4     | `04_dotfiles.sh`  | Clones dotfiles repo; symlinks `zshrc`, `aerospace.toml`, Starship, Kitty, Worktrunk, SketchyBar config, and the Taskwarrior→Timewarrior hook; starts SketchyBar service |
 
 Safe to re-run — all steps are idempotent.
 
@@ -134,6 +134,8 @@ Config is symlinked automatically from `~/dotfiles/.config/kitty`. If the font d
 ```
 font_family JetBrainsMonoNL NFM
 ```
+
+`F7` then `w` opens a worktree picker: [worktrunk](https://github.com/max-sixty/worktrunk) (`brew "worktrunk"`) in a kitty overlay, with one kitty tab per git worktree. The picker's `Alt-c` (create) and `Alt-x` (remove) need Option sent as Alt, which `macos_option_as_alt left` in `kitty.conf` does, so use the left Option key. The key binding runs `~/.config/kitty/wt-pick.sh`, which adds Homebrew's `bin` to `PATH` because kitty started from the Dock does not get your shell's. Worktrunk's config is symlinked from `~/dotfiles/.config/worktrunk`.
 
 ### Yazi
 
