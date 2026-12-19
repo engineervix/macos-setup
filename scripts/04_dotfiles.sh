@@ -184,6 +184,12 @@ mkdir -p "$HOME/.config"
 link "$DOTFILES_DIR/.config/atuin" "$HOME/.config/atuin"
 
 # -----------------------------------------------------------------------------
+# nb — config shared with the dotfiles repo. Notebooks are set up by hand.
+# -----------------------------------------------------------------------------
+log "Symlinking nb config..."
+link "$DOTFILES_DIR/.nbrc" "$HOME/.nbrc"
+
+# -----------------------------------------------------------------------------
 # Karabiner-Elements — config symlink
 # -----------------------------------------------------------------------------
 # Directory-level symlink required: Karabiner-Elements won't auto-reload if

@@ -186,6 +186,7 @@ cask "ungoogled-chromium"
 # === Editors & IDEs ===
 brew "neovim"
 brew "tree-sitter-cli"              # nvim-treesitter (main branch) builds parsers with it
+brew "nb"                           # notes; ~/.nbrc comes from the dotfiles repo
 cask "zed"
 # cask "sublime-text"
 # cask "android-studio"
