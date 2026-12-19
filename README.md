@@ -169,7 +169,7 @@ Sign in to **Settings Sync** to restore extensions and keybindings.
 
 ### Neovim
 
-On first launch, Lazy.nvim will install plugins automatically.
+The config is [LazyVim](https://www.lazyvim.org/) from `engineervix/lazyvim`, the same as on Linux. On first launch, Lazy.nvim installs the plugins.
 
 ### UK External Keyboard (e.g. Logitech K270)
 

@@ -33,7 +33,7 @@ A collection of machine setup resources for Victor Miti's development environmen
 - **WM:** Hyprland (Wayland compositor)
 - **Terminal:** Kitty
 - **Shell:** Zsh + Starship (Catppuccin Mocha theme)
-- **Editor:** Neovim (`engineervix/kickstart.nvim`, branch `custom`)
+- **Editor:** Neovim with LazyVim (`engineervix/lazyvim`)
 - **Theme:** Catppuccin Mocha throughout
 - **Font:** JetBrainsMono Nerd Font
 - **Modifier key:** `Super` (Windows key) — used for all Hyprland bindings

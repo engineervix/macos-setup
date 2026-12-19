@@ -139,7 +139,7 @@ log "Setting up fzf keybindings..."
 # =============================================================================
 log "Setting up Neovim config..."
 if [ ! -d "$HOME/.config/nvim" ]; then
-  git clone -b custom https://github.com/engineervix/kickstart.nvim.git "$HOME/.config/nvim"
+  git clone https://github.com/engineervix/lazyvim.git "$HOME/.config/nvim"
 else
   info "Neovim config already exists at ~/.config/nvim — skipping clone."
 fi

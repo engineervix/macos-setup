@@ -131,7 +131,7 @@ SCRIPT_DIR="$(pwd)" source scripts/01_preflight.sh
 ## Known gaps
 
 - ~~**SketchyBar font**~~ — **resolved**: `JetBrainsMono Nerd Font` confirmed registered by `fc-list`; matches exactly what `sketchybarrc` uses.
-- **Neovim** — cloned on first run; Lazy.nvim will pull plugins on first `nvim` launch. This takes a few minutes and requires internet.
+- **Neovim** — LazyVim (`engineervix/lazyvim`) cloned on first run. Lazy.nvim will pull plugins on first `nvim` launch. This takes a few minutes and requires internet.
 - **GPG/keyring** — `gnupg` and `pinentry-mac` are in the Brewfile but GPG key import and keychain setup are not automated.
 - **SSH keys** — the Linux zshrc uses `keychain` for SSH agent management. The Mac zshrc omits this entirely (macOS handles SSH keys via the system Keychain). If you need `ssh-add`, configure it manually or add to `.zshrc.local`.
 - **pyenv Python version** — the script installs pyenv but not a specific Python version. You must run `pyenv install <version> && pyenv global <version>` manually.

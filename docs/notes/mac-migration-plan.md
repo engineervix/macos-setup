@@ -559,7 +559,7 @@ tar_max() {
 
 ## Phase 8 — Neovim & Editors
 
-- Clone `engineervix/kickstart.nvim` (branch: `custom`) to `~/.config/nvim/` — identical to Linux
+- Clone `engineervix/lazyvim` to `~/.config/nvim/` — identical to Linux
 - VS Code: sign in to Settings Sync — extensions and keybindings restore automatically
 - Zed: config at `~/.config/zed/settings.json` — copy directly from Linux dotfiles
 
@@ -644,7 +644,7 @@ Since this is a fresh Mac setup, rollback is straightforward:
 9. [ ] Configure SketchyBar (Catppuccin theme + modules) — use Stats.app in the meantime
 10. [ ] Copy Kitty config; fix font name if needed (`JetBrainsMonoNL NFM`)
 11. [ ] Adapt `.zshrc`: strip OhMyZsh/p10k, uncomment aliases, add OS guard block + init calls
-12. [ ] Clone Neovim config (`engineervix/kickstart.nvim`, branch `custom`)
+12. [ ] Clone Neovim config (`engineervix/lazyvim`)
 13. [ ] Set up pyenv + virtualenvwrapper; install pipx packages
 14. [ ] Verify OrbStack: `docker ps`, `docker compose version`
 15. [ ] Configure Zed
