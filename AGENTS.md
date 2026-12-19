@@ -43,11 +43,11 @@ A collection of machine setup resources for Victor Miti's development environmen
 
 Tested and iteratively updated on a real Mac. See `docs/notes/review.md` for known quirks and open items.
 
-- **WM:** AeroSpace — modifier key is `alt` (Option), mirroring `Super` on Linux
+- **WM:** AeroSpace — modifier key is Caps Lock, held (Karabiner sends `cmd-ctrl-alt`), mirroring `Super` on Linux
 - **Focus indicator:** JankyBorders — Catppuccin Mocha coloured border on focused window; launched from AeroSpace `after-startup-command`
 - **Workspace swipe:** SwipeAeroSpace — restores 3-finger trackpad swipe; needs Accessibility permission (manual)
 - **Status bar:** SketchyBar (mirrors Waybar layout)
-- **Launcher:** Spotlight on `Cmd+Space` (also `alt+r`) — replaces Rofi
+- **Launcher:** Spotlight on `Cmd+Space` (also `caps+r`) — replaces Rofi
 - **Clipboard:** Maccy — replaces cliphist; Spotlight clipboard history (⌘Space 4) also available
 - **Packages:** Homebrew + `Brewfile` (mirrors zypper)
 - **Docker:** OrbStack (drop-in CLI replacement)
@@ -58,7 +58,7 @@ Tested and iteratively updated on a real Mac. See `docs/notes/review.md` for kno
 
 ### Key decisions
 
-- `alt` not `cmd` as AeroSpace modifier — `cmd` conflicts with standard macOS shortcuts (Cmd+C, Cmd+V, Cmd+H, Cmd+W, etc.)
+- Caps Lock (`cmd-ctrl-alt`) as AeroSpace modifier — plain `cmd` conflicts with standard macOS shortcuts (Cmd+C, Cmd+V, Cmd+H, Cmd+W, etc.), plain `alt` with fzf's Alt-C, forgit and Option+letter characters
 - Brewfile is the canonical list of everything — run `brew bundle` to sync
 - `conf/` files are symlinked, not copied — edit in repo, changes are live immediately
 - The Mac `zshrc` preserves all Mac-specific paths: Homebrew, GNU coreutils/sed, PostgreSQL@16, Android SDK, GDAL, Perl

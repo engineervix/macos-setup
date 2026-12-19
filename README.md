@@ -53,7 +53,7 @@ See [`docs/notes/mac-migration-plan.md`](./docs/notes/mac-migration-plan.md) for
 | **Workspace swipe** | —                 | [SwipeAeroSpace](https://github.com/MediosZ/SwipeAeroSpace) |
 | **Theme**           | Catppuccin Mocha  | Catppuccin Mocha                                            |
 
-**Modifier key:** `alt` (Option) in AeroSpace mirrors `Super` (Windows key) in Hyprland. See [keybindings](#keybindings).
+**Modifier key:** Caps Lock, held, in AeroSpace mirrors `Super` (Windows key) in Hyprland. Karabiner sends it as `cmd+ctrl+alt`, written `caps+` below. See [keybindings](#keybindings).
 
 ## Installation
 
@@ -87,7 +87,7 @@ These steps require a GUI or credentials and cannot be automated.
 
 ### Maccy (Clipboard Manager)
 
-Maccy is installed by the Brewfile. On first launch, set a hotkey in Maccy preferences — suggested `cmd+shift+v` (`alt+h` is taken by AeroSpace focus-left). Adjust history size and ignored apps to taste.
+Maccy is installed by the Brewfile. On first launch, set a hotkey in Maccy preferences — suggested `cmd+shift+v` (`caps+h` is taken by AeroSpace focus-left). Adjust history size and ignored apps to taste.
 
 Spotlight also has built-in clipboard history (`Cmd+Space` then `⌘4`), synced across devices via iCloud.
 
@@ -207,34 +207,35 @@ These apps have no Homebrew cask. See the migration plan for details.
 
 ### AeroSpace (Window Manager)
 
-| Action                               | macOS                     | Linux equivalent    |
-| :----------------------------------- | :------------------------ | :------------------ |
-| Launch terminal                      | `alt+q`                   | `Super+Q`           |
-| Close window                         | `alt+c`                   | `Super+C`           |
-| App launcher (Spotlight)             | `alt+r`                   | `Super+R`           |
-| File manager (Finder)                | `alt+e`                   | `Super+E`           |
-| Toggle float                         | `alt+v`                   | `Super+V`           |
-| Switch workspace                     | `alt+1-0`                 | `Super+1-0`         |
-| Move to workspace                    | `alt+shift+1-0`           | `Super+Shift+1-0`   |
-| Previous workspace                   | `alt+tab`                 | `Super+Tab`         |
-| Move workspace to next monitor       | `alt+shift+tab`           | `Super+Shift+Right` |
-| Move focus                           | `alt+hjkl` / `alt+arrows` | `Super+arrows`      |
-| Move window                          | `alt+shift+hjkl`          | `Super+Shift+hjkl`  |
-| Resize mode                          | `alt+w`                   | `Super+W`           |
-| Screenshot → clipboard               | `alt+shift+s`             | `Super+Print`       |
-| Service mode (reload / reset / join) | `alt+shift+;`             | —                   |
+| Action                               | macOS                        | Linux equivalent    |
+| :----------------------------------- | :--------------------------- | :------------------ |
+| Launch terminal                      | `caps+q`                     | `Super+Q`           |
+| nb daily log (floating)              | `caps+n`                     | `Super+N`           |
+| Close window                         | `caps+c`                     | `Super+C`           |
+| App launcher (Spotlight)             | `caps+r`                     | `Super+R`           |
+| File manager (Finder)                | `caps+e`                     | `Super+E`           |
+| Toggle float                         | `caps+v`                     | `Super+V`           |
+| Switch workspace                     | `caps+1-0`                   | `Super+1-0`         |
+| Move to workspace                    | `caps+shift+1-0`             | `Super+Shift+1-0`   |
+| Previous workspace                   | `caps+tab`                   | `Super+Tab`         |
+| Move workspace to next monitor       | `caps+shift+tab`             | `Super+Shift+Right` |
+| Move focus                           | `caps+hjkl` / `caps+up/down` | `Super+arrows`      |
+| Move window                          | `caps+shift+hjkl`            | `Super+Shift+hjkl`  |
+| Resize mode                          | `caps+w`                     | `Super+W`           |
+| Screenshot → clipboard               | `caps+shift+s`               | `Super+Print`       |
+| Service mode (reload / reset / join) | `caps+shift+;`               | —                   |
 
 ### Spotlight / Maccy / Screenshots
 
 | Action                 | macOS                           | Linux equivalent    |
 | :--------------------- | :------------------------------ | :------------------ |
-| App launcher           | `Cmd+Space` or `alt+r`          | `Super+R`           |
+| App launcher           | `Cmd+Space` or `caps+r`         | `Super+R`           |
 | Clipboard history      | `cmd+shift+v` (set in Maccy)    | `Super+H`           |
 | Quick access terminal  | `Caps Lock+T` (set in Services) | `Super+T`           |
 | Spotlight clipboard    | `Cmd+Space` → `⌘4`             | —                   |
 | Full screenshot → file | `Cmd+Shift+3`                   | `Print`             |
 | Region → file          | `Cmd+Shift+4`                   | `Super+Shift+Print` |
-| Region → clipboard     | `alt+shift+s` (AeroSpace)       | `Super+Print`       |
+| Region → clipboard     | `caps+shift+s` (AeroSpace)      | `Super+Print`       |
 | Screen recording       | `Cmd+Shift+5`                   | `Super+Shift+R`     |
 
 ## Further Reading
