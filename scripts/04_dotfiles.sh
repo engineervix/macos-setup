@@ -86,21 +86,25 @@ warn "  font_family JetBrainsMonoNL NFM"
 # the hooks behind kitty's F7>w worktree picker; approvals.toml in there is
 # machine-local and gitignored in the dotfiles repo.
 # -----------------------------------------------------------------------------
-# If wt ran before this link existed, keep its approvals: link() moves the old
-# directory aside, and approvals.toml would otherwise be left in the backup.
+# If wt ran before this link existed, ~/.config/worktrunk is a real directory
+# and link() moves it to a backup. Carry approvals.toml over from that backup,
+# unless the dotfiles directory already has one (it stays, and we say where the
+# local copy is).
 WT_DIR="$HOME/.config/worktrunk"
-WT_APPROVALS=""
-if [ -d "$WT_DIR" ] && [ ! -L "$WT_DIR" ] && [ -f "$WT_DIR/approvals.toml" ]; then
-    WT_APPROVALS="$(mktemp)"
-    cp "$WT_DIR/approvals.toml" "$WT_APPROVALS"
+WT_WAS_DIR=0
+if [ -d "$WT_DIR" ] && [ ! -L "$WT_DIR" ]; then
+    WT_WAS_DIR=1
 fi
 link "$DOTFILES_DIR/.config/worktrunk" "$WT_DIR"
-if [ -n "$WT_APPROVALS" ]; then
-    if [ -L "$WT_DIR" ] && [ ! -e "$WT_DIR/approvals.toml" ]; then
-        mv "$WT_APPROVALS" "$WT_DIR/approvals.toml"
-        info "Kept existing worktrunk approvals."
-    else
-        rm -f "$WT_APPROVALS"
+if [ "$WT_WAS_DIR" = 1 ] && [ -L "$WT_DIR" ]; then
+    wt_backup="$(compgen -G "${WT_DIR}.backup.*" | sort | tail -n 1 || true)"
+    if [ -n "$wt_backup" ] && [ -f "${wt_backup}/approvals.toml" ]; then
+        if [ -e "${WT_DIR}/approvals.toml" ]; then
+            warn "Kept the dotfiles approvals.toml; your old one is at '${wt_backup}/approvals.toml'."
+        else
+            cp "${wt_backup}/approvals.toml" "${WT_DIR}/approvals.toml"
+            info "Kept existing worktrunk approvals."
+        fi
     fi
 fi
 
