@@ -62,7 +62,7 @@ cmd-alt-h = []
 
 # --- Launch & close ---
 cmd-ctrl-alt-q = 'exec-and-forget open -a Kitty'    # Super+Q → terminal
-cmd-ctrl-alt-n = 'exec-and-forget kitty --title nb-daily -o macos_quit_when_last_window_closed=yes -o remember_window_size=no -o initial_window_width=100c -o initial_window_height=30c nvim +NbDaily'  # Super+N → floating nb daily log (rule below)
+cmd-ctrl-alt-n = 'exec-and-forget kitty --title nb-daily -o macos_quit_when_last_window_closed=yes -o remember_window_position=yes -o remember_window_size=no -o initial_window_width=100c -o initial_window_height=30c nvim +NbDaily'  # Super+N → floating nb daily log (rule below)
 cmd-ctrl-alt-c = 'close'                             # Super+C → kill window
 # osascript workaround — AeroSpace cannot invoke Spotlight directly
 cmd-ctrl-alt-r = 'exec-and-forget osascript -e "tell application \"System Events\" to keystroke space using {command down}"'  # Super+R → Spotlight
@@ -160,6 +160,8 @@ cmd-ctrl-alt-shift-l = ['join-with right', 'mode main']
 # =============================================================================
 
 # Super+N's nb daily log. kitty's --title is fixed, so it's there on detection.
+# AeroSpace can't centre a floating window: drag it once, and kitty's
+# remember_window_position reopens it there (per monitor layout).
 [[on-window-detected]]
 if.app-id = 'net.kovidgoyal.kitty'
 if.window-title-regex-substring = '^nb-daily$'
