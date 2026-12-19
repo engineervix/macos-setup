@@ -86,7 +86,23 @@ warn "  font_family JetBrainsMonoNL NFM"
 # the hooks behind kitty's F7>w worktree picker; approvals.toml in there is
 # machine-local and gitignored in the dotfiles repo.
 # -----------------------------------------------------------------------------
-link "$DOTFILES_DIR/.config/worktrunk" "$HOME/.config/worktrunk"
+# If wt ran before this link existed, keep its approvals: link() moves the old
+# directory aside, and approvals.toml would otherwise be left in the backup.
+WT_DIR="$HOME/.config/worktrunk"
+WT_APPROVALS=""
+if [ -d "$WT_DIR" ] && [ ! -L "$WT_DIR" ] && [ -f "$WT_DIR/approvals.toml" ]; then
+    WT_APPROVALS="$(mktemp)"
+    cp "$WT_DIR/approvals.toml" "$WT_APPROVALS"
+fi
+link "$DOTFILES_DIR/.config/worktrunk" "$WT_DIR"
+if [ -n "$WT_APPROVALS" ]; then
+    if [ -L "$WT_DIR" ] && [ ! -e "$WT_DIR/approvals.toml" ]; then
+        mv "$WT_APPROVALS" "$WT_DIR/approvals.toml"
+        info "Kept existing worktrunk approvals."
+    else
+        rm -f "$WT_APPROVALS"
+    fi
+fi
 
 # -----------------------------------------------------------------------------
 # Taskwarrior → Timewarrior hook
