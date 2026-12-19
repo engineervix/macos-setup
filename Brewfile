@@ -12,6 +12,7 @@ tap "chrismytton/formula"   # shoreman
 tap "agavra/tap"            # tuicr
 tap "heroku/brew"           # Heroku CLI (official tap)
 tap "voidzero-dev/vite-plus", "https://github.com/voidzero-dev/vite-plus"  # Vite+ (vp)
+tap "xwmx/taps"             # nb (upstream's tap; adds Homebrew bash, which core's nb lacks)
 
 # === Shell ===
 brew "zsh"
@@ -186,7 +187,7 @@ cask "ungoogled-chromium"
 # === Editors & IDEs ===
 brew "neovim"
 brew "tree-sitter-cli"              # nvim-treesitter (main branch) builds parsers with it
-brew "nb"                           # notes; ~/.nbrc comes from the dotfiles repo
+brew "xwmx/taps/nb"                 # notes; ~/.nbrc comes from the dotfiles repo
 cask "zed"
 # cask "sublime-text"
 # cask "android-studio"
