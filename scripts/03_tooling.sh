@@ -17,7 +17,7 @@ log "Setting up Vite+ for Node.js and package manager management..."
 VP_NODE_MANAGER=yes VP_PM_MANAGER=yes vp help >/dev/null
 
 # Only packages whose projects document npm as the install method. The rest
-# (gitlab-ci-local, heroku, hunk, jscpd, rover) come from the Brewfile.
+# (gitlab-ci-local, heroku, jscpd, rover) come from the Brewfile.
 # pnpm is absent on purpose: Vite+ ships its own pnpm shim.
 NPM_GLOBALS=(
   @mermaid-js/mermaid-cli
@@ -68,6 +68,14 @@ fi
 if ! command -v tree-sitter &>/dev/null; then
   cargo install tree-sitter-cli
 fi
+# Helpers for topgrade's cargo step
+# (binaries: cargo-install-update, cargo-cache)
+if ! command -v cargo-install-update &>/dev/null; then
+  cargo install --locked cargo-update
+fi
+if ! command -v cargo-cache &>/dev/null; then
+  cargo install --locked cargo-cache
+fi
 
 # =============================================================================
 # Claude Code
@@ -80,6 +88,21 @@ else
 fi
 
 # =============================================================================
+# Pi coding agent
+# =============================================================================
+# Official installer (pins dependencies, updates with `pi update`, which
+# topgrade's pi step runs). The Homebrew formula lags and disables self-update.
+log "Installing Pi..."
+if ! command -v pi &>/dev/null; then
+  # The installer needs node >= 22.19 and has no terminal here; Vite+ provides node
+  # shellcheck disable=SC1091
+  [ -f "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
+  curl -fsSL https://pi.dev/install.sh | sh || warn "Pi install failed; run it again from a new shell"
+else
+  info "Pi already installed."
+fi
+
+# =============================================================================
 # Go tools (gopls — golangci-lint is in Brewfile)
 # =============================================================================
 log "Installing Go tools..."
@@ -88,16 +111,29 @@ export PATH="$PATH:$GOPATH/bin"
 if ! command -v gopls &>/dev/null; then
   go install golang.org/x/tools/gopls@latest
 fi
+# Helper for topgrade's go step
+if ! command -v gup &>/dev/null; then
+  go install github.com/nao1215/gup@latest
+fi
+if ! command -v pseudoc &>/dev/null; then
+  go install github.com/engineervix/pseudoc/cmd/pseudoc@latest
+fi
+
+export PATH="$PATH:$HOME/.local/bin"
+# Ruby gems. Homebrew's ruby is keg-only, so call its gem directly; -n puts the
+# executable in ~/.local/bin, which is already on PATH.
+BREW_GEM="$(brew --prefix ruby)/bin/gem"
+if ! command -v gitlab-triage &>/dev/null; then
+  "$BREW_GEM" install gitlab-triage -n "$HOME/.local/bin"
+fi
 
 # =============================================================================
 # GitHub CLI extensions
 # =============================================================================
 log "Installing GitHub CLI extensions..."
-for ext in dlvhdr/gh-dash agynio/gh-pr-review; do
-  if ! gh extension list 2>/dev/null | grep -q "$(basename "$ext")"; then
-    gh extension install "$ext"
-  fi
-done
+if ! gh extension list 2>/dev/null | grep -q "gh-pr-review"; then
+  gh extension install agynio/gh-pr-review
+fi
 
 # =============================================================================
 # Python tooling via pipx
@@ -154,13 +190,16 @@ git config --global delta.navigate true
 git config --global delta.dark true
 git config --global delta.side-by-side true
 git config --global merge.conflictStyle zdiff3
-git config --global pager.diff diffnav
+git config --global diff.colorMoved default
 
-# difftastic as an opt-in difftool (invoked via `git difftool`) — does not
-# touch core.pager/pager.diff above, so delta/diffnav stay the defaults.
-git config --global diff.tool difftastic
-# shellcheck disable=SC2016 # $LOCAL/$REMOTE are expanded by git, not the shell
-git config --global difftool.difftastic.cmd 'difft "$LOCAL" "$REMOTE"'
+# Aliases are named after the tools so `git diff<Tab>` lists them.
+git config --global alias.diffnav '-c pager.diff=diffnav diff'
+git config --global alias.difftastic '-c diff.external=difft diff'
+
+# Merge conflicts: git's built-in four-window nvimdiff layout.
+git config --global merge.tool nvimdiff
+git config --global mergetool.prompt false
+git config --global mergetool.keepBackup false
 
 # =============================================================================
 # tealdeer (tldr) page cache

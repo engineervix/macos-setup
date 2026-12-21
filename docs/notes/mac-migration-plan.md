@@ -577,7 +577,7 @@ tar_max() {
 | Rustup                    | `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs              | sh` (same as Linux)   |
 | Go                        | `brew install go`                                                       |
 
-Global npm packages (prettier, eslint, typescript, pyright, etc.) install via `vp install -g --node lts`, each pinned to the Node LTS of the day. CLIs whose projects document a Homebrew install (gitlab-ci-local, heroku, hunk, jscpd, rover) come from the Brewfile instead. marp-cli is left out: install it per project when needed. Volta was dropped because it is unmaintained.
+Global npm packages (prettier, eslint, typescript, pyright, etc.) install via `vp install -g --node lts`, each pinned to the Node LTS of the day. CLIs whose projects document a Homebrew install (gitlab-ci-local, heroku, jscpd, rover) come from the Brewfile instead. marp-cli is left out: install it per project when needed. Volta was dropped because it is unmaintained.
 
 ---
 

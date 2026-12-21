@@ -190,6 +190,20 @@ log "Symlinking nb config..."
 link "$DOTFILES_DIR/.nbrc" "$HOME/.nbrc"
 
 # -----------------------------------------------------------------------------
+# lazygit — delta diff renderer, shared with the dotfiles repo
+# -----------------------------------------------------------------------------
+log "Symlinking lazygit config..."
+mkdir -p "$HOME/.config"
+link "$DOTFILES_DIR/.config/lazygit" "$HOME/.config/lazygit"
+
+# -----------------------------------------------------------------------------
+# topgrade — one config shared with Linux (guards in it skip the other OS's commands)
+# -----------------------------------------------------------------------------
+log "Symlinking topgrade config..."
+mkdir -p "$HOME/.config"
+link "$DOTFILES_DIR/.config/topgrade.toml" "$HOME/.config/topgrade.toml"
+
+# -----------------------------------------------------------------------------
 # Karabiner-Elements — config symlink
 # -----------------------------------------------------------------------------
 # Directory-level symlink required: Karabiner-Elements won't auto-reload if

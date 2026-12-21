@@ -12,6 +12,7 @@ tap "chrismytton/formula"   # shoreman
 tap "agavra/tap"            # tuicr
 tap "heroku/brew"           # Heroku CLI (official tap)
 tap "voidzero-dev/vite-plus", "https://github.com/voidzero-dev/vite-plus"  # Vite+ (vp)
+tap "dicklesworthstone/tap"    # bv
 tap "xwmx/taps"             # nb (upstream's tap; adds Homebrew bash, which core's nb lacks)
 
 # === Shell ===
@@ -68,7 +69,6 @@ brew "actionlint"        # lint GitHub Actions workflow files
 brew "lefthook"          # Git hooks manager
 brew "agavra/tap/tuicr"  # terminal UI for reviewing AI-generated diffs like a GitHub PR
 brew "diffnav"           # terminal UI for browsing git diffs
-brew "hunk"              # review-first terminal diff viewer
 brew "gitlab-ci-local"   # run GitLab CI pipelines locally
 
 # === Security & scanning ===
@@ -91,8 +91,10 @@ brew "vim"                          # fallback editor
 brew "presenterm"                   # terminal slideshow tool
 brew "worktrunk"                    # git worktree manager (wt); kitty F7>w picker + config come from dotfiles
 brew "d2"                           # diagram scripting language
-brew "ctop"                         # Top-like interface for container metrics
-brew "lazydocker"                   # TUI for interactive container management (logs, exec, compose) — pairs with ctop
+brew "lazydocker"                   # TUI for interactive container management (logs, exec, compose)
+brew "beads"                        # bd, git-backed issue tracker for agents
+brew "dicklesworthstone/tap/bv"     # beads viewer; upstream recommends the tap
+brew "topgrade"                     # update everything in one go; config: dotfiles .config/topgrade.toml
 brew "entr"                         # run commands when files change
 brew "hyperfine"                    # statistical CLI benchmarking
 brew "tokei"                        # fast code line-counter / stats per language
@@ -115,6 +117,7 @@ brew "voidzero-dev/vite-plus/vp" # Vite+: Node.js + package managers; npm global
 # Rustup:       installed via curl script in 03_tooling.sh
 
 # === Python tooling ===
+brew "uv"                           # Python package/tool/version manager; topgrade updates its tools and Pythons
 brew "pipx"
 brew "virtualenvwrapper"
 
