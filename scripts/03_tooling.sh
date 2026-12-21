@@ -74,7 +74,8 @@ if ! command -v cargo-install-update &>/dev/null; then
   cargo install --locked cargo-update
 fi
 if ! command -v cargo-cache &>/dev/null; then
-  cargo install --locked cargo-cache
+  # CFLAGS from conf/zshrc would shadow cargo-cache's bundled libgit2 headers
+  env -u CFLAGS cargo install --locked cargo-cache
 fi
 
 # =============================================================================
